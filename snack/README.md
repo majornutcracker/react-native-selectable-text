@@ -59,14 +59,28 @@ than the one people install.**
 ### The `react-native-webview` mismatch
 
 Snack tops out at **SDK 55**, which bundles `react-native-webview@13.16.0`.
-The module's peer range is `^13.16.1`, so Snack reports an unmet peer
-dependency. It is a warning, not a wall: 13.16.0 has every API the module
+The module's peer range is `^13.16.1 || ^14.0.1`, so Snack reports an unmet
+peer dependency. It is a warning, not a wall: 13.16.0 has every API the module
 touches, and 13.16.1 only fixed an iOS crash inside the WebView itself
 ([#3917](https://github.com/react-native-webview/react-native-webview/issues/3917)).
 
 Worth revisiting: a floor of `>=13.16.0` would cover every Expo Go from SDK 55
 on and drop the warning, at the cost of allowing a version with that crash. If
 the floor is ever relaxed, say so in the README's peer dependency line too.
+
+### Android preview: Expo Go is ahead of Snack
+
+Since 2026-11-17 Snack's Android emulator runs **Expo Go for SDK 56**, while
+the newest SDK Snack offers is still 55. Expo Go only opens projects for its
+own SDK, so the Android preview shows "This Snack is incompatible with this
+version of Expo Go". iOS still runs Expo Go for SDK 55 and loads the demo.
+
+Nothing in the module or the demo causes it, and there is nothing to change
+here until Snack offers SDK 56 or later — then move the Snack to that SDK and
+update the pins in `package.json`. Until then, Android only works through
+**My Device** with an Expo Go build for SDK 55 (the Play Store one is newer),
+and [`example/`](../example), on SDK 58, is the way to try the module on
+Android.
 
 Automating this was investigated and dropped: Snack's GitHub import is broken,
 and `snack-sdk` in CI can save a Snack but is not documented to update an
