@@ -42,10 +42,11 @@ regardless of whether the release is a patch, minor, or major. It is independent
 The release workflow does not look at these, and a stale value here publishes a perfectly
 good package. Refresh them when you remember.
 
-| File                                    | What to change                                                     | Note                                                                                       |
-| --------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `.github/ISSUE_TEMPLATE/bug_report.yml` | `placeholder:` under the version input                             | Shows a greyed-out example version in the bug form.                                        |
-| `snack/package.json`                    | the pinned `@majornutcracker/react-native-selectable-text` version | The Snack demo installs exactly that version, so a stale pin shows the world an old build. |
+| File                                    | What to change                                                     | Note                                                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.github/ISSUE_TEMPLATE/bug_report.yml` | `placeholder:` under the version input                             | Shows a greyed-out example version in the bug form.                                                                                          |
+| `snack/package.json`                    | the pinned `@majornutcracker/react-native-selectable-text` version | The Snack demo installs exactly that version, so a stale pin shows the world an old build.                                                   |
+| `SECURITY.md`                           | the "Supported versions" table (`1.1.x` ✅, `< 1.1` ❌)            | **MINOR and MAJOR bumps only.** Only the latest minor gets security fixes, so a stale row tells users on the new minor they are unsupported. |
 
 The Snack itself is a hand-kept copy of `snack/`, so bumping the file here is
 only half of it: open the published Snack and raise the pinned version in its
@@ -100,6 +101,9 @@ grep -RIn "1\.1\.0" \
 Every listed file should appear (and `versionCode` should be one higher than before).
 The last two are the [cosmetic references](#cosmetic-references-nice-to-keep-current-never-release-blocking):
 the release does not check them, so this is the only place a stale one gets caught.
+
+`SECURITY.md` names the minor (`1.1.x`), not the full version, so this grep cannot see it.
+On a MINOR or MAJOR bump, check its "Supported versions" table by hand.
 
 ## Other version strings in this repo
 
