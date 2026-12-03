@@ -1,5 +1,7 @@
 export default {
   extends: ["@commitlint/config-conventional"],
+  // Dependabot release notes have long lines.
+  ignores: [(message) => message.includes("Signed-off-by: dependabot[bot]")],
   rules: {
     "type-enum": [
       2,
