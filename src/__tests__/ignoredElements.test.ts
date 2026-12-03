@@ -74,7 +74,7 @@ function setup() {
   const reconcile = new Function(
     "__MNST__",
     "sendOnError",
-    `${source}; return reconcileIgnoredElements;`
+    `${source}; return reconcileIgnoredElements;`,
   )({ highlighter }, sendOnError) as () => unknown;
 
   const highlightContentsOf = (node: Node) => {
@@ -101,7 +101,7 @@ it("drops a highlight whose text is all inside an ignored element", () => {
   expect(sendOnError).toHaveBeenCalledWith(
     "highlight_fully_ignored",
     expect.any(String),
-    expect.any(String)
+    expect.any(String),
   );
 });
 

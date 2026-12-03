@@ -100,7 +100,7 @@ describe("incoming events", () => {
     renderComponent({ onHighlightsVisibilityStateChange: cb });
     await fireMessage(
       BridgingNames.events.onHighlightsVisibilityStateChange,
-      false
+      false,
     );
     expect(cb).toHaveBeenCalledWith(false);
   });
@@ -220,7 +220,7 @@ describe("ref methods post the right messages", () => {
         block: "start",
         behavior: "auto",
         offset: 80,
-      })
+      }),
     );
     expect(lastPosted()).toEqual({
       type: BridgingNames.functions.focusHighlight,
@@ -260,7 +260,7 @@ describe("ref methods post the right messages", () => {
         keepSelection: true,
         className: "highlight-exit",
         delay: 400,
-      })
+      }),
     );
     expect(lastPosted()).toEqual({
       type: BridgingNames.functions.unhighlightSelection,
@@ -278,7 +278,7 @@ describe("ref methods post the right messages", () => {
       ref.current!.unhighlightById("h9", {
         className: "highlight-exit",
         delay: 1000,
-      })
+      }),
     );
     expect(lastPosted()).toEqual({
       type: BridgingNames.functions.unhighlightById,
@@ -368,7 +368,7 @@ describe("WebView readiness", () => {
     fireLoadEnd();
 
     const types = mockPostMessage.mock.calls.map(
-      (call) => JSON.parse(call[0]).type
+      (call) => JSON.parse(call[0]).type,
     );
     expect(types).toEqual([
       BridgingNames.functions.unhighlightSelection,
@@ -391,13 +391,13 @@ describe("initialHighlights", () => {
 
   it("is read once: a later change is not posted", () => {
     const view = render(
-      <SelectableTextView content="<p>hi</p>" initialHighlights="A" />
+      <SelectableTextView content="<p>hi</p>" initialHighlights="A" />,
     );
     fireLoadEnd();
     mockPostMessage.mockClear();
 
     view.rerender(
-      <SelectableTextView content="<p>hi</p>" initialHighlights="B" />
+      <SelectableTextView content="<p>hi</p>" initialHighlights="B" />,
     );
 
     expect(mockPostMessage).not.toHaveBeenCalled();
@@ -547,7 +547,7 @@ describe("malformed bridge messages", () => {
     });
 
     await expect(
-      fireMessage(BridgingNames.events.onTextSelectionChange, "x")
+      fireMessage(BridgingNames.events.onTextSelectionChange, "x"),
     ).resolves.toBeUndefined();
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();
@@ -591,7 +591,7 @@ describe("selection handling", () => {
       const pending = ref.current!.highlightSelectionWithValidation(
         () => true,
         "yh",
-        { keepSelection: true }
+        { keepSelection: true },
       );
       const posted = lastPosted();
       await fireMessage(BridgingNames.promises.getSelectedText, {
@@ -614,7 +614,7 @@ describe("selection handling", () => {
     await act(async () => {
       const pending = ref.current!.highlightSelectionWithValidation(
         () => true,
-        "yh"
+        "yh",
       );
       const posted = lastPosted();
       await fireMessage(BridgingNames.promises.getSelectedText, {
@@ -639,7 +639,7 @@ describe("selection handling", () => {
     await act(async () => {
       const pending = ref.current!.highlightSelectionWithValidation(
         () => true,
-        "yh"
+        "yh",
       );
       const posted = lastPosted();
       await fireMessage(BridgingNames.promises.getSelectedText, {
@@ -654,7 +654,7 @@ describe("selection handling", () => {
       expect.objectContaining({
         code: "failed_to_highlight_selection",
         details: "boom",
-      })
+      }),
     );
   });
 
@@ -677,7 +677,7 @@ describe("selection handling", () => {
     });
 
     expect(onError).toHaveBeenCalledWith(
-      expect.objectContaining({ details: "validation exploded" })
+      expect.objectContaining({ details: "validation exploded" }),
     );
   });
 });

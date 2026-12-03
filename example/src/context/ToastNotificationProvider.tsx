@@ -75,7 +75,7 @@ export function ToastNotificationProvider({
 
       processQueue();
     },
-    [processQueue]
+    [processQueue],
   );
 
   const handleDismiss = useCallback(() => {
@@ -90,7 +90,7 @@ export function ToastNotificationProvider({
     () => ({
       showToast,
     }),
-    [showToast]
+    [showToast],
   );
 
   return (
@@ -116,7 +116,7 @@ export function useToastNotification(): ToastNotificationContextValue {
 
   if (!context) {
     throw new Error(
-      "useToastNotification must be used within ToastNotificationProvider"
+      "useToastNotification must be used within ToastNotificationProvider",
     );
   }
 

@@ -135,7 +135,7 @@ export function ToastNotification({
           }),
         ]).start();
       },
-    })
+    }),
   ).current;
 
   const translateY = Animated.add(slideY, panY);

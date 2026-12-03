@@ -199,7 +199,7 @@ if (!window.exampleSearch) {
  * position, so the module's highlights and selection are left alone.
  */
 export function useDocumentSearch(
-  viewRef: RefObject<SelectableTextViewRef | null>
+  viewRef: RefObject<SelectableTextViewRef | null>,
 ) {
   const [query, setQuery] = useState("");
   const [state, setState] = useState<SearchState>(NO_MATCHES);
@@ -212,7 +212,7 @@ export function useDocumentSearch(
     () => () => {
       latest.current += 1;
     },
-    []
+    [],
   );
 
   const hasSearched = useRef(false);
@@ -226,7 +226,7 @@ export function useDocumentSearch(
       const request = ++latest.current;
       view
         .evaluateJavaScript<SearchState>(
-          `${INSTALL}\nreturn window.exampleSearch.${call};`
+          `${INSTALL}\nreturn window.exampleSearch.${call};`,
         )
         .then((next) => {
           if (request === latest.current && next) {
@@ -239,7 +239,7 @@ export function useDocumentSearch(
           }
         });
     },
-    [viewRef]
+    [viewRef],
   );
 
   useEffect(() => {
@@ -276,6 +276,6 @@ export function useDocumentSearch(
       previous,
       reset,
     }),
-    [query, state, next, previous, reset]
+    [query, state, next, previous, reset],
   );
 }

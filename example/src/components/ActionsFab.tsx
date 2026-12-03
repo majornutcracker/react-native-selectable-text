@@ -142,7 +142,7 @@ export function ActionsFab(props: ActionsFabProps) {
           const visible =
             await props.selectableTextViewRef.current?.getHighlightsVisibilityState();
           showToast(
-            visible ? "Highlights are visible" : "Highlights are hidden"
+            visible ? "Highlights are visible" : "Highlights are hidden",
           );
         } catch (error) {
           showToast(error instanceof Error ? error.message : "Unknown error");

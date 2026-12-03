@@ -46,6 +46,6 @@ export function useHighlightOverlay() {
       showNote,
       dismiss,
     }),
-    [overlay, showMenu, showNote, dismiss]
+    [overlay, showMenu, showNote, dismiss],
   );
 }

@@ -8,5 +8,5 @@ declare class MajornutcrackerReactNativeSelectableTextModule extends NativeModul
 // binary — Expo Go and Snack, which already bundle `react-native-webview`.
 // `SelectableTextView` never reads it, so the component works there too.
 export default requireOptionalNativeModule<MajornutcrackerReactNativeSelectableTextModule>(
-  "MajornutcrackerReactNativeSelectableText"
+  "MajornutcrackerReactNativeSelectableText",
 );

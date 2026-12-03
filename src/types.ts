@@ -339,7 +339,7 @@ export type SelectableTextViewRef = {
    */
   highlightSelection: (
     name?: HighlighterName,
-    options?: SelectionActionOptions
+    options?: SelectionActionOptions,
   ) => void;
   /**
    * A function that applies highlighting to the current selection with a highlighter name previously defined in the highlighters property;
@@ -351,7 +351,7 @@ export type SelectableTextViewRef = {
   highlightSelectionWithValidation: (
     validation: (text: string) => boolean | Promise<boolean>,
     name?: HighlighterName,
-    options?: SelectionActionOptions
+    options?: SelectionActionOptions,
   ) => Promise<void>;
   /**
    * A function that removes the highlighting from the current selection
@@ -361,7 +361,7 @@ export type SelectableTextViewRef = {
    * the platform's selection UI.
    */
   unhighlightSelection: (
-    options?: SelectionActionOptions & UnhighlightOptions
+    options?: SelectionActionOptions & UnhighlightOptions,
   ) => void;
   /**
    * A function that removes all the highlights
@@ -439,7 +439,7 @@ export type SelectableTextViewRef = {
   focusHighlight: (
     id: string,
     className?: string,
-    options?: FocusHighlightOptions
+    options?: FocusHighlightOptions,
   ) => void;
   /**
    * A function that removes the focus style from the currently focused highlight.
@@ -489,7 +489,7 @@ export type SelectableTextViewRef = {
    */
   evaluateJavaScript: <T = unknown>(
     script: string,
-    options?: EvaluateJavaScriptOptions
+    options?: EvaluateJavaScriptOptions,
   ) => Promise<T>;
 };
 
@@ -619,7 +619,7 @@ export type SelectableTextViewPropsBase = {
    * The callback may be async: return a `Promise` and the resolved className (if any) is applied.
    */
   onHighlightPressed?: (
-    highlight: PressedHighlightData
+    highlight: PressedHighlightData,
   ) => string | void | Promise<string | void>;
   /**
    * --> State property

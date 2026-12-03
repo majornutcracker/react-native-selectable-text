@@ -36,7 +36,7 @@ function clampFraction(value: number): number {
  */
 export function useScrollRestore(
   documentId: string,
-  viewRef: RefObject<SelectableTextViewRef | null>
+  viewRef: RefObject<SelectableTextViewRef | null>,
 ) {
   const { scrollFor, saveScroll } = useHighlights();
   const [ready, setReady] = useState(false);
@@ -72,7 +72,7 @@ export function useScrollRestore(
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (max > 0) window.scrollTo(0, ${fraction} * max);
         `,
-        { timeout: RESTORE_TIMEOUT_MS }
+        { timeout: RESTORE_TIMEOUT_MS },
       )
       // A failed or slow restore still has to reveal the page.
       .catch(() => {})
@@ -93,10 +93,10 @@ export function useScrollRestore(
       const max = contentSize.height - layoutMeasurement.height;
       saveScroll(
         documentId,
-        max > 0 ? clampFraction(contentOffset.y / max) : 0
+        max > 0 ? clampFraction(contentOffset.y / max) : 0,
       );
     },
-    [documentId, saveScroll]
+    [documentId, saveScroll],
   );
 
   return useMemo(() => ({ ready, onScroll }), [ready, onScroll]);
