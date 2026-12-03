@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Refreshed both lockfiles for the December Dependabot alerts in
+  `cross-spawn`, `ws`, `terser` and `node-forge`. They come from development
+  tooling and the example app; the published package has no runtime
+  dependencies, so installs were never affected.
+
 ## [1.3.0] - 2026-11-17
 
 ### Changed
