@@ -29,6 +29,7 @@
     "test": "expo-module test",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "prepare": "husky",
     "configure": "expo-module configure",
     "prepublishOnly": "expo-module prepublishOnly",
