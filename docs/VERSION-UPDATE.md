@@ -206,7 +206,9 @@ nothing else. v1.3.0 was the first release published this way.
 
 Renaming the GitHub account or the repository, or renaming `release.yml`, breaks publishing
 until the trusted publisher is recreated to match. Provenance is generated automatically;
-`--provenance` stays in the publish command only to make it explicit.
+`package.json` `publishConfig` sets only `"access": "public"`. Provenance stays out of it on
+purpose: npm generates provenance only inside a supported CI, so with it there a manual
+`npm publish` would fail. The workflow passes `--provenance` explicitly instead.
 
 To confirm who published a version:
 
