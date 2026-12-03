@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The package's `author` email, and the contact address in `SECURITY.md` and
+  the code of conduct, is now the organization's address,
+  `admin@majornutcracker.com`.
+
 ### Security
 
 - Refreshed both lockfiles for the December Dependabot alerts in
