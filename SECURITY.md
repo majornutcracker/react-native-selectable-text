@@ -7,8 +7,27 @@ Only the latest published minor release of
 
 | Version | Supported |
 | ------- | --------- |
-| 1.0.x   | ✅        |
-| < 1.0   | ❌        |
+| 1.3.x   | ✅        |
+| < 1.3   | ❌        |
+
+The package has no runtime dependencies. The Dependabot alerts on this
+repository come from development tooling and the example app, and do not reach
+an install of the package.
+
+## Verifying a release
+
+Every version from 1.3.0 on is published only by this repository's
+[`release.yml`](./.github/workflows/release.yml) workflow, through npm Trusted
+Publishing (OIDC). The package refuses publishes made with an access token, and
+each version carries a provenance attestation linking it to the commit and
+workflow run that built it. To check the packages in your project:
+
+```sh
+npm audit signatures
+```
+
+On npmjs.com, a genuine version shows **GitHub Actions** as its publisher and a
+provenance badge.
 
 ## Reporting a vulnerability
 
