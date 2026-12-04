@@ -46,41 +46,27 @@ than the one people install.**
 
 1. Edit here and review the diff like any other change. `yarn lint` and
    `yarn format` cover this folder.
-2. Open the Snack, keep **SDK 55** — the newest Snack offers — and paste each
-   changed file. Create the same folders (`components/`, `assets/`) so the
+2. Open the Snack, keep **SDK 58** — the SDK the module develops against —
+   and paste each changed file. Create the same folders (`components/`, `assets/`) so the
    imports resolve, and upload `snack-icon.png` through the editor: an asset
    cannot be typed in, and `Header.js` requires it on the first render.
 3. Check the dependency panel against `package.json`. The versions there are
-   the ones SDK 55 bundles, which is what Snack warns about when they differ.
+   the ones SDK 58 bundles, which is what Snack warns about when they differ.
+   When Snack offers a newer SDK, move the Snack and these pins together.
 4. Run it on Android **and** iOS before saving. Expo Go is where the optional
    native module is actually exercised.
 5. Save, and check the published link still opens the new version.
 
-### The `react-native-webview` mismatch
+### SDK history
 
-Snack tops out at **SDK 55**, which bundles `react-native-webview@13.16.0`.
-The module's peer range is `^13.16.1 || ^14.0.1`, so Snack reports an unmet
-peer dependency. It is a warning, not a wall: 13.16.0 has every API the module
-touches, and 13.16.1 only fixed an iOS crash inside the WebView itself
-([#3917](https://github.com/react-native-webview/react-native-webview/issues/3917)).
+Until 2026-12-03 Snack topped out at SDK 55. That bundled
+`react-native-webview@13.16.0`, below the module's peer floor, so Snack showed
+an unmet peer warning, and once Snack's Android emulator moved to Expo Go for
+SDK 56 the Android preview refused to open the demo. On SDK 58 the bundled
+`react-native-webview@14.0.1` is inside the peer range and both platforms load
+it, so neither note applies any more.
 
-Worth revisiting: a floor of `>=13.16.0` would cover every Expo Go from SDK 55
-on and drop the warning, at the cost of allowing a version with that crash. If
-the floor is ever relaxed, say so in the README's peer dependency line too.
-
-### Android preview: Expo Go is ahead of Snack
-
-Since 2026-11-17 Snack's Android emulator runs **Expo Go for SDK 56**, while
-the newest SDK Snack offers is still 55. Expo Go only opens projects for its
-own SDK, so the Android preview shows "This Snack is incompatible with this
-version of Expo Go". iOS still runs Expo Go for SDK 55 and loads the demo.
-
-Nothing in the module or the demo causes it, and there is nothing to change
-here until Snack offers SDK 56 or later — then move the Snack to that SDK and
-update the pins in `package.json`. Until then, Android only works through
-**My Device** with an Expo Go build for SDK 55 (the Play Store one is newer),
-and [`example/`](../example), on SDK 58, is the way to try the module on
-Android.
+### Why it is not automated
 
 Automating this was investigated and dropped: Snack's GitHub import is broken,
 and `snack-sdk` in CI can save a Snack but is not documented to update an
