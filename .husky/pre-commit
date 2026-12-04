@@ -1,1 +1,5 @@
+# 1. Format and lint only the staged files.
 npx lint-staged
+
+# 2. Typecheck the whole project (types cross file boundaries).
+yarn typecheck

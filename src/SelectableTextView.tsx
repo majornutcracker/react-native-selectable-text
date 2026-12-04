@@ -139,7 +139,7 @@ const SelectableTextView = React.forwardRef<
           const serialized = (data.value?.highlights ?? "") as Highlights;
           onHighlightsChange?.(
             serialized,
-            (data.value?.items ?? []) as HighlightData[]
+            (data.value?.items ?? []) as HighlightData[],
           );
         } else if (data.type === BridgingNames.events.onTextSelectionChange) {
           onTextSelectionChange?.(data.value as string);
@@ -155,7 +155,7 @@ const SelectableTextView = React.forwardRef<
             promises.current[id]?.resolve(text ?? "");
           } else {
             promises.current[id]?.reject(
-              new Error(error ?? "Unknown error while getting selected text")
+              new Error(error ?? "Unknown error while getting selected text"),
             );
           }
           settlePromise(id);
@@ -168,7 +168,7 @@ const SelectableTextView = React.forwardRef<
             promises.current[id]?.resolve(highlights ?? "");
           } else {
             promises.current[id]?.reject(
-              new Error(error ?? "Unknown error while getting highlights")
+              new Error(error ?? "Unknown error while getting highlights"),
             );
           }
           settlePromise(id);
@@ -182,8 +182,8 @@ const SelectableTextView = React.forwardRef<
           } else {
             promises.current[id]?.reject(
               new Error(
-                error ?? "Unknown error while getting all highlights data"
-              )
+                error ?? "Unknown error while getting all highlights data",
+              ),
             );
           }
           settlePromise(id);
@@ -223,8 +223,8 @@ const SelectableTextView = React.forwardRef<
             promises.current[id]?.reject(
               new Error(
                 error ??
-                  "Unknown error while getting highlights visibility state"
-              )
+                  "Unknown error while getting highlights visibility state",
+              ),
             );
           }
           settlePromise(id);
@@ -240,8 +240,8 @@ const SelectableTextView = React.forwardRef<
           } else {
             promises.current[id]?.reject(
               new Error(
-                error ?? "Unknown error while toggling highlights visibility"
-              )
+                error ?? "Unknown error while toggling highlights visibility",
+              ),
             );
           }
           settlePromise(id);
@@ -256,8 +256,8 @@ const SelectableTextView = React.forwardRef<
           } else {
             promises.current[id]?.reject(
               new Error(
-                data.value.error ?? "Unknown error while evaluating JavaScript"
-              )
+                data.value.error ?? "Unknown error while evaluating JavaScript",
+              ),
             );
           }
           settlePromise(id);
@@ -284,7 +284,7 @@ const SelectableTextView = React.forwardRef<
         // detached from the callback that actually caused it.
         console.error(
           "[@majornutcracker/react-native-selectable-text] Error handling bridge message:",
-          error
+          error,
         );
       }
     },
@@ -296,7 +296,7 @@ const SelectableTextView = React.forwardRef<
       onHighlightPressed,
       onCustomMessage,
       webViewProps?.onMessage,
-    ]
+    ],
   );
 
   const handleShouldStartLoadWithRequest = React.useCallback(
@@ -316,7 +316,7 @@ const SelectableTextView = React.forwardRef<
       }
       return false;
     },
-    [onLink]
+    [onLink],
   );
 
   React.useEffect(() => {
@@ -331,7 +331,7 @@ const SelectableTextView = React.forwardRef<
   const highlightSelection = (
     highlighterName?: HighlighterName,
     options?: SelectionActionOptions,
-    expectSelectionVersion?: number
+    expectSelectionVersion?: number,
   ) => {
     _postMessage({
       type: BridgingNames.functions.highlightSelection,
@@ -346,7 +346,7 @@ const SelectableTextView = React.forwardRef<
   const highlightSelectionWithValidation = async (
     validation: (text: string) => boolean | Promise<boolean>,
     highlighterName?: HighlighterName,
-    options?: SelectionActionOptions
+    options?: SelectionActionOptions,
   ) => {
     try {
       const text = await getSelectedText();
@@ -371,7 +371,7 @@ const SelectableTextView = React.forwardRef<
   };
 
   const unhighlightSelection = (
-    options?: SelectionActionOptions & UnhighlightOptions
+    options?: SelectionActionOptions & UnhighlightOptions,
   ) => {
     _postMessage({
       type: BridgingNames.functions.unhighlightSelection,
@@ -392,7 +392,7 @@ const SelectableTextView = React.forwardRef<
   const focusHighlight = (
     id: string,
     className?: string,
-    options?: FocusHighlightOptions
+    options?: FocusHighlightOptions,
   ) => {
     _postMessage({
       type: BridgingNames.functions.focusHighlight,
@@ -425,7 +425,7 @@ const SelectableTextView = React.forwardRef<
    */
   const _request = <T,>(
     type: string,
-    options: { value?: (id: string) => unknown; timeout?: number } = {}
+    options: { value?: (id: string) => unknown; timeout?: number } = {},
   ) =>
     new Promise<T>((resolve, reject) => {
       const id = generatePromiseId();
@@ -488,7 +488,7 @@ const SelectableTextView = React.forwardRef<
 
   const evaluateJavaScript = <T,>(
     script: string,
-    options?: EvaluateJavaScriptOptions
+    options?: EvaluateJavaScriptOptions,
   ) =>
     _request<T>(BridgingNames.promises.evaluateJavaScript, {
       value: (promiseId) => ({ promiseId, script }),
@@ -520,7 +520,7 @@ const SelectableTextView = React.forwardRef<
       });
       webViewProps?.onLoadEnd?.(event);
     },
-    [webViewProps?.onLoadEnd]
+    [webViewProps?.onLoadEnd],
   );
 
   React.useImperativeHandle(ref, () => ({

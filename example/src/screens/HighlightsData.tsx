@@ -29,7 +29,7 @@ function parseHighlightsData(raw: unknown): HighlightData[] {
 
 /** Everything highlighted this session, grouped by document. */
 function sectionsFrom(
-  states: ReturnType<typeof useHighlights>["states"]
+  states: ReturnType<typeof useHighlights>["states"],
 ): Section[] {
   return documents
     .map((doc) => ({

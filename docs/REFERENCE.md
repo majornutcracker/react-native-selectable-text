@@ -559,7 +559,7 @@ element — goes through a two-way bridge, so you never need the WebView itself.
 
 ```ts
 const heading = await ref.current?.evaluateJavaScript<string>(
-  "return document.querySelector('h1')?.textContent ?? '';"
+  "return document.querySelector('h1')?.textContent ?? '';",
 );
 ```
 
@@ -594,7 +594,7 @@ useEffect(() => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max > 0) window.scrollTo(0, ${fraction} * max);
       `,
-      { timeout: 6000 }
+      { timeout: 6000 },
     )
     .catch(() => {}) // a slow or failed restore must still show the page
     .finally(() => setReady(true));

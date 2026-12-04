@@ -36,7 +36,7 @@ describe("toCssLength", () => {
 describe("escapeHtmlAttribute", () => {
   it("escapes the five HTML-sensitive characters", () => {
     expect(escapeHtmlAttribute(`<a href="x">&'`)).toBe(
-      `&lt;a href=&quot;x&quot;&gt;&amp;&#39;`
+      `&lt;a href=&quot;x&quot;&gt;&amp;&#39;`,
     );
   });
   it("escapes & first so it does not double-escape", () => {
@@ -61,7 +61,7 @@ describe("animationToCSS", () => {
   });
   it("supports a numeric iteration count", () => {
     expect(animationToCSS({ ...anim, iterationCount: 3 })).toBe(
-      "animation: pulse 2s linear 3;"
+      "animation: pulse 2s linear 3;",
     );
   });
 });
@@ -146,12 +146,12 @@ describe("highlightersToCSS", () => {
 describe("buildGoogleFontFamilyParam", () => {
   it("encodes spaces and defaults the weight", () => {
     expect(buildGoogleFontFamilyParam({ family: "Source Sans 3" })).toBe(
-      "Source+Sans+3:wght@400"
+      "Source+Sans+3:wght@400",
     );
   });
   it("keeps a multi-weight list", () => {
     expect(
-      buildGoogleFontFamilyParam({ family: "Inter", weights: "400;700" })
+      buildGoogleFontFamilyParam({ family: "Inter", weights: "400;700" }),
     ).toBe("Inter:wght@400;700");
   });
   it("expands italic axes for a weight list", () => {
@@ -160,7 +160,7 @@ describe("buildGoogleFontFamilyParam", () => {
         family: "Inter",
         weights: "400;700",
         italic: true,
-      })
+      }),
     ).toBe("Inter:ital,wght@0,400;0,700;1,400;1,700");
   });
   it("expands italic axes for a weight range", () => {
@@ -169,7 +169,7 @@ describe("buildGoogleFontFamilyParam", () => {
         family: "Roboto",
         weights: "200..900",
         italic: true,
-      })
+      }),
     ).toBe("Roboto:ital,wght@0,200..900;1,200..900");
   });
 });
@@ -189,7 +189,7 @@ describe("googleFonts", () => {
       families: [{ family: "A" }, { family: "B" }],
     });
     expect(fonts.stylesheets?.[0].href).toContain(
-      "family=A:wght@400&family=B:wght@400"
+      "family=A:wght@400&family=B:wght@400",
     );
   });
   it("honors the display override", () => {
@@ -202,7 +202,7 @@ describe("mergeFonts", () => {
   it("dedupes preconnect by href + crossOrigin", () => {
     const merged = mergeFonts(
       { preconnect: [{ href: "x" }] },
-      { preconnect: [{ href: "x" }, { href: "x", crossOrigin: true }] }
+      { preconnect: [{ href: "x" }, { href: "x", crossOrigin: true }] },
     );
     expect(merged.preconnect).toEqual([
       { href: "x" },
@@ -212,7 +212,7 @@ describe("mergeFonts", () => {
   it("dedupes stylesheets by href and concatenates faces", () => {
     const merged = mergeFonts(
       { stylesheets: [{ href: "s" }], faces: [{ fontFamily: "A", src: "a" }] },
-      { stylesheets: [{ href: "s" }], faces: [{ fontFamily: "B", src: "b" }] }
+      { stylesheets: [{ href: "s" }], faces: [{ fontFamily: "B", src: "b" }] },
     );
     expect(merged.stylesheets).toHaveLength(1);
     expect(merged.faces).toHaveLength(2);
@@ -255,10 +255,10 @@ describe("fontsToHeadMarkup", () => {
     expect(
       fontsToHeadMarkup({
         preconnect: [{ href: "https://x", crossOrigin: true }],
-      })
+      }),
     ).toContain(`<link rel="preconnect" href="https://x" crossorigin>`);
     expect(
-      fontsToHeadMarkup({ preconnect: [{ href: "https://x" }] })
+      fontsToHeadMarkup({ preconnect: [{ href: "https://x" }] }),
     ).toContain(`<link rel="preconnect" href="https://x">`);
   });
   it("renders stylesheet links and escapes the href", () => {
@@ -328,10 +328,10 @@ describe("toScriptLiteral", () => {
 
   it("escapes U+2028/U+2029, which were JS line terminators before ES2019", () => {
     expect(toScriptLiteral("a" + String.fromCharCode(0x2028) + "b")).toContain(
-      "\\u2028"
+      "\\u2028",
     );
     expect(toScriptLiteral("a" + String.fromCharCode(0x2029) + "b")).toContain(
-      "\\u2029"
+      "\\u2029",
     );
   });
 
@@ -379,14 +379,14 @@ describe("isValidHighlighterName", () => {
     "accepts %s",
     (name) => {
       expect(isValidHighlighterName(name)).toBe(true);
-    }
+    },
   );
 
   it.each(["1st-pass", "two words", 'q"uote', "", "a.b", "a>b"])(
     "rejects %s",
     (name) => {
       expect(isValidHighlighterName(name)).toBe(false);
-    }
+    },
   );
 });
 
@@ -497,10 +497,10 @@ describe("focusHighlight scrolling", () => {
       new Function(
         "window",
         "document",
-        `${source}; return scrollToHighlight;`
+        `${source}; return scrollToHighlight;`,
       )(fakeWindow, { documentElement: { scrollTop: 0 } }) as (
         el: unknown,
-        opts: Record<string, unknown>
+        opts: Record<string, unknown>,
       ) => void;
   }
 
@@ -508,7 +508,7 @@ describe("focusHighlight scrolling", () => {
     { scrollTop = 0, innerHeight = 800 } = {} as {
       scrollTop?: number;
       innerHeight?: number;
-    }
+    },
   ) => {
     const scrollTo = jest.fn();
     const win = { pageYOffset: scrollTop, innerHeight, scrollTo };
@@ -602,7 +602,7 @@ describe("stylesheet ordering", () => {
     // and simply never played.
     const style = styleBlock();
     expect(style.indexOf(".highlight-exit")).toBeGreaterThan(
-      style.indexOf(".azure-sweep")
+      style.indexOf(".azure-sweep"),
     );
   });
 
@@ -610,7 +610,7 @@ describe("stylesheet ordering", () => {
     // Visibility is toggled at runtime, so it must survive consumer CSS.
     const style = styleBlock();
     expect(style.indexOf(".mnst-highlighter-hidden")).toBeGreaterThan(
-      style.indexOf(".highlight-exit")
+      style.indexOf(".highlight-exit"),
     );
     expect(style).toContain("animation: none !important");
   });
@@ -668,11 +668,11 @@ describe("staged removal", () => {
       injectedFunctionSource("stageRemoval"),
     ].join("\n");
     return new Function("__MNST__", `${source}; return stageRemoval;`)(
-      MNST
+      MNST,
     ) as (
       highlights: unknown[],
       options: Record<string, unknown> | undefined,
-      remove: (className?: string) => void
+      remove: (className?: string) => void,
     ) => void;
   }
 
@@ -708,7 +708,7 @@ describe("staged removal", () => {
       stageRemoval(
         [highlightOf("h1", first), highlightOf("h2", second)],
         { className: "highlight-exit", delay: 400 },
-        remove
+        remove,
       );
 
       expect([...first.set]).toContain("highlight-exit");
@@ -777,18 +777,18 @@ describe("staged removal", () => {
       "clearIgnoredElementsBackgroundColors",
       "sendOnHighlightChange",
       "sendOnError",
-      `${source}; return removeHighlightsNow;`
+      `${source}; return removeHighlightsNow;`,
     )(
       MNST,
       () => {},
       () => {},
       () => {},
-      () => {}
+      () => {},
     ) as (
       highlights: unknown[],
       className?: string,
       code?: string,
-      message?: string
+      message?: string,
     ) => void;
 
     removeHighlightsNow([highlight], "highlight-exit", "code", "message");
@@ -807,7 +807,7 @@ describe("highlight geometry", () => {
     ].join("\n");
     const [measureElements, unionRect] = new Function(
       "window",
-      `${source}; return [measureElements, unionRect];`
+      `${source}; return [measureElements, unionRect];`,
     )({ visualViewport }) as [
       (elements: unknown[]) => { x: number; y: number }[],
       (rects: unknown[]) => Record<string, number>,
@@ -864,7 +864,7 @@ describe("highlight geometry", () => {
       unionRect([
         { x: 10, y: 20, width: 100, height: 18 },
         { x: 0, y: 38, width: 60, height: 18 },
-      ])
+      ]),
     ).toEqual({ x: 0, y: 20, width: 110, height: 36 });
   });
 
@@ -887,11 +887,11 @@ describe("selection pinning", () => {
       "__MNST__",
       "sendOnError",
       "document",
-      `${source}; return highlightSelection;`
+      `${source}; return highlightSelection;`,
     )(
       { selector: { cache: { version, range: null, text: "" } } },
       sendOnError,
-      { getSelection: () => null }
+      { getSelection: () => null },
     ) as (name: string, keep: boolean, expect?: number) => void;
     return { highlightSelection, sendOnError };
   }
@@ -904,7 +904,7 @@ describe("selection pinning", () => {
     expect(sendOnError).toHaveBeenCalledWith(
       "selection_changed",
       expect.any(String),
-      expect.stringContaining("7")
+      expect.stringContaining("7"),
     );
   });
 
@@ -917,7 +917,7 @@ describe("selection pinning", () => {
     expect(sendOnError).not.toHaveBeenCalledWith(
       "selection_changed",
       expect.anything(),
-      expect.anything()
+      expect.anything(),
     );
   });
 
@@ -929,7 +929,7 @@ describe("selection pinning", () => {
     expect(sendOnError).not.toHaveBeenCalledWith(
       "selection_changed",
       expect.anything(),
-      expect.anything()
+      expect.anything(),
     );
   });
 });
@@ -960,7 +960,7 @@ describe("entrance animations", () => {
     // Left on the highlighter class, re-applying it would replay the entrance.
     expect(classRule).not.toContain("animation:");
     expect(css).toContain(
-      `.pop:where(.${ENTERING_CLASS}) {\n  animation: popIn 300ms ease-out 1;\n}`
+      `.pop:where(.${ENTERING_CLASS}) {\n  animation: popIn 300ms ease-out 1;\n}`,
     );
     expect(css).toContain("@keyframes popIn");
   });
@@ -1018,7 +1018,7 @@ describe("entrance animations", () => {
       "ENTRANCE_HIGHLIGHTERS",
       "ENTRANCE_ANIMATIONS",
       "__MNST__",
-      `${source}; return { markEntering, onEntranceSettled, setExitClass, applyFocusStyle };`
+      `${source}; return { markEntering, onEntranceSettled, setExitClass, applyFocusStyle };`,
     )(new Set(["pop"]), new Set(["popIn"]), {
       state: { visible: true, focusedElements: [] },
     });
@@ -1096,11 +1096,11 @@ describe("bridging custom actions (page side)", () => {
     const evaluate = new Function(
       "postMessage",
       "BridgingNames",
-      `${source}; return evaluateJavaScript;`
+      `${source}; return evaluateJavaScript;`,
     )(
       (type: string, value: unknown) =>
         posted.push({ type, value: value as any }),
-      BridgingNames
+      BridgingNames,
     ) as (request: { promiseId: string; script: string }) => void;
     return { evaluate, posted };
   }
@@ -1130,7 +1130,7 @@ describe("bridging custom actions (page side)", () => {
   it("reports a syntax error instead of throwing", async () => {
     const { evaluate, posted } = loadEvaluate();
     expect(() =>
-      evaluate({ promiseId: "p1", script: "return (" })
+      evaluate({ promiseId: "p1", script: "return (" }),
     ).not.toThrow();
     await flush();
     expect(posted[0].value.success).toBe(false);
@@ -1181,7 +1181,7 @@ describe("bridging custom actions (page side)", () => {
     const circular: Record<string, unknown> = {};
     circular.self = circular;
     expect(() => bridge.postMessage("x", circular)).toThrow(
-      "JSON-serializable"
+      "JSON-serializable",
     );
   });
 
@@ -1199,7 +1199,7 @@ describe("bridging custom actions (page side)", () => {
   it("is defined in <head>, before the content can run", () => {
     expect(html.indexOf("window.SelectableText")).toBeGreaterThan(-1);
     expect(html.indexOf("window.SelectableText")).toBeLessThan(
-      html.indexOf("<body>")
+      html.indexOf("<body>"),
     );
   });
 
@@ -1230,7 +1230,7 @@ describe("highlight data text", () => {
       "__MNST__",
       `${injectedFunctionSource("getTextFromElements")}
        ${injectedFunctionSource("collectHighlightsData")}
-       return collectHighlightsData;`
+       return collectHighlightsData;`,
     )({ highlighter: { highlights: [highlight] } }) as () => unknown[];
 
     expect(collect()).toEqual([{ id: "5", name: "yh", text: "mc fits" }]);
@@ -1243,10 +1243,10 @@ describe("highlight data text", () => {
       "BridgingNames",
       `${injectedFunctionSource("unionRect")}
        ${injectedFunctionSource("sendOnHighlightPressed")}
-       return sendOnHighlightPressed;`
+       return sendOnHighlightPressed;`,
     )(
       (type: string, value: unknown) => posted.push({ type, value }),
-      BridgingNames
+      BridgingNames,
     ) as (highlight: unknown, text: string, rects: unknown[]) => void;
 
     send(highlight, "mc fits", []);

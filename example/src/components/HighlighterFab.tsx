@@ -42,7 +42,7 @@ export function HighlighterFab(props: HighlighterFabProps) {
 
   const currentHighlighterAsset = useMemo(
     () => assetForClassName(props.currentHighlighterName ?? ""),
-    [props.currentHighlighterName]
+    [props.currentHighlighterName],
   );
 
   useEffect(() => {

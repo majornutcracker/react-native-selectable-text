@@ -29,6 +29,7 @@
     "test": "expo-module test",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "prepare": "husky",
     "configure": "expo-module configure",
     "prepublishOnly": "expo-module prepublishOnly",
@@ -64,9 +65,12 @@
   "bugs": {
     "url": "https://github.com/majornutcracker/react-native-selectable-text/issues"
   },
-  "author": "Majornutcracker <joshiparsa@gmail.com> (https://github.com/majornutcracker)",
+  "author": "Majornutcracker <admin@majornutcracker.com> (https://github.com/majornutcracker)",
   "license": "MIT",
   "homepage": "https://developer.majornutcracker.com/docs/react-native-selectable-text",
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@commitlint/cli": "^21.2.2",
     "@commitlint/config-conventional": "^21.2.2",

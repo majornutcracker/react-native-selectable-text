@@ -51,8 +51,8 @@ export function HighlightsProvider(props: { children: ReactNode }) {
       documents.map((doc) => [
         doc.id,
         { serialized: doc.initialHighlights, items: [] },
-      ])
-    )
+      ]),
+    ),
   );
 
   const setSerialized = useCallback(
@@ -62,7 +62,7 @@ export function HighlightsProvider(props: { children: ReactNode }) {
         [documentId]: { ...(prev[documentId] ?? EMPTY), serialized },
       }));
     },
-    []
+    [],
   );
 
   const setItems = useCallback((documentId: string, items: HighlightData[]) => {
@@ -83,7 +83,7 @@ export function HighlightsProvider(props: { children: ReactNode }) {
 
   const scrollFor = useCallback(
     (documentId: string) => scrolls.current[documentId] ?? 0,
-    []
+    [],
   );
 
   const saveScroll = useCallback((documentId: string, fraction: number) => {
@@ -95,7 +95,7 @@ export function HighlightsProvider(props: { children: ReactNode }) {
       states[documentId]?.items.length ?? 0;
     const total = Object.values(states).reduce(
       (sum, entry) => sum + entry.items.length,
-      0
+      0,
     );
     return {
       states,

@@ -34,7 +34,7 @@ export function escapeHtmlAttribute(value: string): string {
 // which makes the literal a syntax error.
 const JS_LINE_SEPARATORS = new RegExp(
   String.fromCharCode(0x2028) + "|" + String.fromCharCode(0x2029),
-  "g"
+  "g",
 );
 
 /**
@@ -51,7 +51,7 @@ export function toScriptLiteral(value: unknown): string {
     .replace(/</g, "\\u003C")
     .replace(/>/g, "\\u003E")
     .replace(JS_LINE_SEPARATORS, (char) =>
-      char === String.fromCharCode(0x2028) ? "\\u2028" : "\\u2029"
+      char === String.fromCharCode(0x2028) ? "\\u2028" : "\\u2029",
     );
 }
 
@@ -87,7 +87,7 @@ export function isValidHighlighterName(name: string): boolean {
 }
 
 export function fontsToHeadMarkup(
-  fonts: SelectableTextViewFonts | undefined
+  fonts: SelectableTextViewFonts | undefined,
 ): string {
   if (!fonts) {
     return "";
@@ -98,7 +98,7 @@ export function fontsToHeadMarkup(
   fonts.preconnect?.forEach((link) => {
     const crossOrigin = link.crossOrigin ? " crossorigin" : "";
     chunks.push(
-      `<link rel="preconnect" href="${escapeHtmlAttribute(link.href)}"${crossOrigin}>`
+      `<link rel="preconnect" href="${escapeHtmlAttribute(link.href)}"${crossOrigin}>`,
     );
   });
 
@@ -107,7 +107,7 @@ export function fontsToHeadMarkup(
       ? ` crossorigin="${sheet.crossOrigin}"`
       : "";
     chunks.push(
-      `<link rel="stylesheet" href="${escapeHtmlAttribute(sheet.href)}"${crossOrigin}>`
+      `<link rel="stylesheet" href="${escapeHtmlAttribute(sheet.href)}"${crossOrigin}>`,
     );
   });
 
@@ -233,7 +233,7 @@ type GoogleFontsMultipleOptions = {
 };
 
 export function googleFonts(
-  options: GoogleFontsSingleOptions | GoogleFontsMultipleOptions
+  options: GoogleFontsSingleOptions | GoogleFontsMultipleOptions,
 ): SelectableTextViewFonts {
   const display = options.display ?? "swap";
   const familyParams =
@@ -276,7 +276,7 @@ export function uniqueByName(list: Highlighter[]): Highlighter[] {
 
 export function toCssLength(
   value: number | string | undefined,
-  fallback: string
+  fallback: string,
 ): string {
   if (value === undefined) {
     return fallback;
@@ -353,7 +353,7 @@ export function highlightersToCSS(list: Highlighter[]): string {
             `text-decoration-line: ${options.line ?? "underline"};`,
             `text-decoration-style: ${options.style ?? "solid"};`,
             `text-decoration-thickness: ${toCssLength(options.thickness, "2px")};`,
-            `text-underline-offset: ${toCssLength(options.offset, "2px")};`
+            `text-underline-offset: ${toCssLength(options.offset, "2px")};`,
           );
           break;
         case "outline-color":
@@ -361,7 +361,7 @@ export function highlightersToCSS(list: Highlighter[]): string {
             `outline-color: ${options.color};`,
             `outline-style: ${options.style ?? "solid"};`,
             `outline-width: ${toCssLength(options.width, "2px")};`,
-            `outline-offset: ${toCssLength(options.offset, "2px")};`
+            `outline-offset: ${toCssLength(options.offset, "2px")};`,
           );
           break;
         case "background-image":
@@ -369,7 +369,7 @@ export function highlightersToCSS(list: Highlighter[]): string {
             `background-image: ${options.image};`,
             `background-size: ${options.size ?? "auto"};`,
             `background-position: ${options.position ?? "left"};`,
-            `background-repeat: ${options.repeat ?? "no-repeat"};`
+            `background-repeat: ${options.repeat ?? "no-repeat"};`,
           );
           break;
         default:
@@ -401,7 +401,7 @@ export function highlightersToCSS(list: Highlighter[]): string {
 }
 
 function sanitizeOptions(
-  options: SelectableTextViewOptions | undefined
+  options: SelectableTextViewOptions | undefined,
 ): SelectableTextViewOptions {
   if (!options) {
     return {
@@ -473,7 +473,7 @@ export const htmlContent = ({
     }
     console.warn(
       `[@majornutcracker/react-native-selectable-text] Ignoring highlighter "${highlighter.name}": ` +
-        `a highlighter name must be a valid CSS class name (letters, digits, "-" and "_", not starting with a digit).`
+        `a highlighter name must be a valid CSS class name (letters, digits, "-" and "_", not starting with a digit).`,
     );
     return false;
   });
@@ -483,13 +483,13 @@ export const htmlContent = ({
   const entrances = validHL.flatMap(({ name, options }) =>
     options.animation && options.animation.iterationCount !== "infinite"
       ? [{ highlighter: name, animation: options.animation.name }]
-      : []
+      : [],
   );
   const entranceHighlighterNames = toScriptLiteral(
-    entrances.map((e) => e.highlighter)
+    entrances.map((e) => e.highlighter),
   );
   const entranceAnimationNames = toScriptLiteral(
-    entrances.map((e) => e.animation)
+    entrances.map((e) => e.animation),
   );
   const content = c ?? "";
   const style = css ?? "";

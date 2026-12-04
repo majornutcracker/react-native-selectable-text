@@ -41,7 +41,7 @@ type Placement = { left: number; top: number; below: boolean };
 function place(
   rect: PressedHighlightData["rect"],
   menu: { width: number; height: number },
-  bounds: { width: number; height: number }
+  bounds: { width: number; height: number },
 ): Placement {
   const below =
     rect.y + rect.height + GAP + menu.height + MARGIN <= bounds.height;

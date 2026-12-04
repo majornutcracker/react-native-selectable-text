@@ -136,7 +136,7 @@ export default function Reader(props: { documentId: string }) {
                   });
                 } catch (error) {
                   showToast(
-                    error instanceof Error ? error.message : "Unknown error"
+                    error instanceof Error ? error.message : "Unknown error",
                   );
                 }
               }}

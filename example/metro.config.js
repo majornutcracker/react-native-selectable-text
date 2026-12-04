@@ -17,8 +17,8 @@ config.resolver.blockList = [
   ...Object.keys(peerDependencies).map(
     (name) =>
       new RegExp(
-        `^${escapeRegExp(path.join(root, "node_modules", name))}[\\\\/]`
-      )
+        `^${escapeRegExp(path.join(root, "node_modules", name))}[\\\\/]`,
+      ),
   ),
 ];
 

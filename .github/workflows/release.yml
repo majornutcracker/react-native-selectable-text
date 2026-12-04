@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*.*.*"]
+    tags: ["v*.*.*"] # also matches prereleases: v1.2.0-beta.1
 
 concurrency:
   group: release-${{ github.ref }}
@@ -17,17 +17,17 @@ jobs:
     name: Publish to npm
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-      - name: Enable Corepack (yarn from packageManager)
-        run: corepack enable
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: yarn
+
+      - name: Enable Yarn Classic
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
 
       - name: Resolve tag and package version
         id: version
@@ -43,10 +43,10 @@ jobs:
             exit 1
           fi
 
-      # The native/gradle files hardcode the version by hand (see docs/VERSION-UPDATE.md).
-      # Fail loudly here rather than shipping a package whose native `version`
-      # constant disagrees with package.json.
-      - name: Check for version drift in native files
+      # The native/gradle files hardcode the version by hand (see
+      # docs/VERSION-UPDATE.md). Fail loudly here rather than shipping a package
+      # whose native `version` constant disagrees with package.json.
+      - name: Check for version drift
         run: |
           VERSION="${{ steps.version.outputs.pkg }}"
           STATUS=0
@@ -79,10 +79,24 @@ jobs:
           npm --version
 
       # `prepublishOnly` (expo-module prepublishOnly) builds the package first.
+      # A prerelease (1.2.0-beta.1) needs an explicit dist-tag in npm 11, named
+      # after its identifier (beta), so it never becomes `latest`.
       - name: Publish
-        run: npm publish --access public --provenance
+        env:
+          VERSION: ${{ steps.version.outputs.pkg }}
+        run: |
+          case "$VERSION" in
+            *-*)
+              DIST_TAG="$(echo "${VERSION#*-}" | cut -d. -f1)"
+              npm publish --access public --provenance --tag "$DIST_TAG" ;;
+            *)
+              npm publish --access public --provenance ;;
+          esac
 
       - name: Create GitHub Release
-        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+        run: |
+          PRERELEASE=""
+          case "$GITHUB_REF_NAME" in *-*) PRERELEASE="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes $PRERELEASE
         env:
           GH_TOKEN: ${{ github.token }}

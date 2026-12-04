@@ -9,7 +9,7 @@
     "scheme": "example",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.majornutcracker.reactnativeselectablewebview.example"
+      "bundleIdentifier": "com.majornutcracker.selectabletext.example"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.majornutcracker.reactnativeselectablewebview.example"
+      "package": "com.majornutcracker.selectabletext.example"
     },
     "plugins": [
       "expo-router",
