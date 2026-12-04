@@ -162,7 +162,8 @@ required, and the `Lint · test · typecheck` check has to pass. So the bump tra
 5. The workflow then, in order: verifies the tag matches `package.json`, checks the native files
    for version drift (the table above), runs lint/test/typecheck, publishes to npm with
    provenance (the `prepublishOnly` script builds first), and opens a GitHub Release with
-   generated notes.
+   generated notes. A prerelease tag (`v1.1.0-beta.1`) publishes under its own dist-tag
+   (`beta`), never `latest`, and its GitHub Release is marked as a prerelease.
 6. After it finishes, see [After publishing](#after-publishing).
 
 If the tag and `package.json` disagree, or any native file still holds the old version, the
@@ -183,6 +184,10 @@ npm takes a few minutes to show a new version, and the checks below lag behind i
 - **The Snack** — raise the pinned version in the published Snack's dependency panel, and
   paste any file under `snack/` that changed. This is not automated; see
   [`snack/README.md`](../snack/README.md).
+- **The docs site** — [developer.majornutcracker.com](https://developer.majornutcracker.com/docs/react-native-selectable-text)
+  reads the README and `docs/REFERENCE.md` from npm `latest` at build time, and nothing
+  rebuilds it on a schedule. Redeploy it by hand (Cloudflare Pages → Retry deployment, or a
+  push to that repo) so it shows the new version.
 - **React Native Directory** — the listing rebuilds from npm roughly every two hours. The
   versions tab reads npm live; the score and the rest of the card follow at the next rebuild.
   `https://reactnative.directory/api/libraries?search=selectable-text` shows what it holds.
