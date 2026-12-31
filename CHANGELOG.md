@@ -7,20 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Public contacts now use role addresses: `dev@majornutcracker.com` in the
+  package's `author`, `support@majornutcracker.com` for security reports in
+  `SECURITY.md`, and `contact@majornutcracker.com` in the code of conduct.
+
 ### Security
 
 - Refreshed the lockfiles for the late December Dependabot alerts in
-  `node-forge`, `es-toolkit`, `semver` and `minimatch`. They come from
-  development tooling and the example app; the published package has no runtime
-  dependencies, so installs were never affected.
+  `node-forge`, `es-toolkit`, `semver`, `minimatch`, `ws` and `js-yaml`. They
+  come from development tooling and the example app; the published package has
+  no runtime dependencies, so installs were never affected.
 
 ## [1.3.1] - 2026-12-03
 
 ### Changed
 
 - The package's `author` email, and the contact address in `SECURITY.md` and
-  the code of conduct, is now the organization's address,
-  `admin@majornutcracker.com`.
+  the code of conduct, moved from a personal address to an organization one.
 
 ### Security
 
